@@ -186,11 +186,9 @@ python experiments/security_results/table1_backdoor.py
 
 ## 关键事实
 
-1. **Table 3 Clean ACC** 跟 Table 1 同源: 直接从 `ckpt['backdoor_meta']['best_val_acc']` 读 (91.60/91.43/96.80/96.80/96.90), 跟 README 完全一致
-2. **figure6 t-SNE** 512-D: 6 个 device 颜色形成 6 个明显分离的簇, 跟 figure 12 视觉接近
-3. **paper_v1 figures** 12 个 PNG 跟 `paper_v1_figures_and_code.zip` 一致
-4. **WiSig data** 4 天 2.15 GB 完整复制进 `data/wisig/day{0,1,2,3}/rx_*/tx_*.csv`
-5. **All 16 attack modules** 复制进 `attacks/` (从 `paper_v2/v23_fix_bundle/code/attacks/`), 改 import 路径适配新结构
+1. **paper_v1 figures** 12 个 PNG 跟 `paper_v1_figures_and_code.zip` 一致
+2. **WiSig data** 4 天 2.15 GB 完整复制进 `data/wisig/day{0,1,2,3}/rx_*/tx_*.csv`
+3. **All 16 attack modules** 复制进 `attacks/` (从 `paper_v2/v23_fix_bundle/code/attacks/`), 改 import 路径适配新结构
 
 ## Notes
 
