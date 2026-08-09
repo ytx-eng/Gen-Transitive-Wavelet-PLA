@@ -1,0 +1,14 @@
+{
+  "SourceOnly \u00d7 explanation": {
+    "error": "Traceback (most recent call last):\n  File \"D:\\tmp\\Gen-Transitive-Wavelet-PLA\\attacks\\run_explanation_backdoor.py\", line 52, in <module>\n    from train.prototype_manager import PrototypeManager\nModuleNotFoundError: No module named 'train'\n",
+    "stdout": ""
+  },
+  "SourceOnly \u00d7 datafree": {
+    "error": "Traceback (most recent call last):\n  File \"D:\\tmp\\Gen-Transitive-Wavelet-PLA\\attacks\\run_datafree_backdoor.py\", line 52, in <module>\n    from train.prototype_manager import PrototypeManager\nModuleNotFoundError: No module named 'train'\n",
+    "stdout": ""
+  },
+  "SourceOnly \u00d7 collusion": {
+    "error": "Traceback (most recent call last):\n  File \"D:\\tmp\\Gen-Transitive-Wavelet-PLA\\attacks\\run_collusion_impersonation.py\", line 59, in <module>\n    from train.prototype_manager import PrototypeManager\nModuleNotFoundError: No module named 'train'\n",
+    "stdout": ""
+  }
+}
