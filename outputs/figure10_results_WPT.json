@@ -1,0 +1,29 @@
+{
+  "K": 10,
+  "Qs": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "accs": [
+    0.9023333333333333,
+    0.9036666666666666,
+    0.905,
+    0.9056666666666666,
+    0.906
+  ],
+  "accs_stds": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "n_seeds": 1,
+  "use_adapter": false,
+  "stage3_ckpt": "stage3_generator.pth",
+  "inner_steps": 20,
+  "note": "v3: WPT-domain real path (sup STFT->encoder 512d, gen WPT->id_proj 512d); use_adapter=False default"
+}

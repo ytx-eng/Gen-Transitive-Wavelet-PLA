@@ -1,0 +1,185 @@
+# ==============================================================
+#  Gen-Transitive Wavelet PLA  全局配置
+#  对应论文 11-13 节
+# ==============================================================
+project:
+  name: gen_transitive_wavelet_pla
+  root: D:/tmp/v17_retrain
+  seed: 42
+  device: cuda
+  log_dir: logs
+  ckpt_dir: checkpoints
+  output_dir: outputs
+
+# ---------- 数据集 (对应论文 3.2) ----------
+data:
+  # 数据根目录(每天 / 每接收机 / 每设备的 csv)
+  root: D:/无人机/2024.8/manytx/data
+  # 跨天:day0 作为源域,day1/2/3 视为目标域
+  # 跨接收机:18 个接收机 rx_0..rx_17 一次用 6 个,对应原 mycode 设计
+  # 2026-07-29 review: 显式标记跨天 vs 跨接收机是 2 个独立维度
+  #   - days: 跨时间变异维度 (同接收机不同天的 IQ 漂移是时变, 不是硬件变)
+  #   - num_receivers: 跨硬件维度 (接收机前端/ADC/晶振等差异)
+  #   - 传递认证图必须只对"跨接收机"建边, 不能把"跨天同物理接收机"误当跨接收机
+  days: [0, 1, 2, 3]
+  receivers_per_day: 6
+  num_receivers: 18
+  # 显式解耦开关 (review 4): 跨接收机图边权计算时只对 receiver 维度, 不掺 day
+  cross_rx_only: true       # 显式打开, 防止后续实现混淆两个独立维度
+  # 50 类设备(本数据集实际有 59 个设备文件, 取前 50)
+  num_ways: 50
+  # 少样本目标域
+  few_shot_ks: [0, 5, 10, 15, 20, 25]
+  # 源域训练每类样本数
+  source_shots: 45
+  # 目标域 query 每类样本数
+  target_query_shots: 50
+  # 论文表 1 中 IQ 长度(按 mycode 中已读出的 252 点为基准)
+  iq_length: 252
+  # STFT 参数(与 mycode 保持一致)
+  stft:
+    fs: 3.0e6
+    nperseg: 128
+  # 加载时随机种子
+  shuffle_seed: 42
+
+# ---------- 小波包分解 (论文 4.1) ----------
+wavelet:
+  name: db4
+  max_level: 4           # 2^4 = 16 个子带
+  n_subbands: 16
+  # 子带选择阈值
+  sensitivity_threshold_v: 0.50   # 公式 (18)
+  icrc_threshold_s: 0.50          # 公式 (19)
+  idd_threshold_d: 0.50
+  # 混合公式 (20) 参数
+  lambda_max: 0.7
+  lambda_min: 0.3
+  # 子带敏感性权重
+  alpha: 0.7             # 公式 (17)
+  beta: 0.3
+  # 敏感子带集合 Bv 的实际尺寸 (公式 18 阈值筛出)
+  # = 6 个左右, 取决于 sens.npz 训出来的 variant_indices
+  n_variant_subbands: 6
+
+# ---------- 编码器 & 分类器 ----------
+model:
+  encoder: resnet18
+  in_channel: 1
+  feature_dim: 512
+  num_classes: 50
+  pretrained: true
+  # CosFace 头
+  cosface:
+    scale: 30.0
+    margin: 0.35
+  # 适配层 (公式 59)
+  adapter:
+    hidden_dim: 256
+    dropout: 0.1
+  # 温度系数 (公式 33)
+  tau: 0.2
+  # 路径长度 (11.2 节最后一段: 限制 2 或 3)
+  max_hop: 2
+  # 公式 (40) 跨设备间隔损失最小间隔阈值 γ
+  sep_gamma: 0.3
+  # Algorithm 1 第 15 行: 周期性剔除低置信度边的阈值
+  conf_threshold: 0.05
+
+# ---------- 生成器 (论文 7) ----------
+generator:
+  # 论文 7.1 选型: conditional VAE / GAN / 扩散
+  # 论文推荐扩散, 但作为基线先实现 MLP/VAE + 后续可换成扩散
+  type: mlp_vae              # mlp_vae | diffusion
+  id_dim: 64
+  rx_dim: 16
+  noise_dim: 64
+  hidden_dim: 512
+  # 2026-07-29 review 1: 修复 out_dim 维度歧义
+  # 之前的 out_dim=16 模糊: 是"子带数"还是"子带内特征维度"?
+  # 显式拆成两个变量: 敏感子带数 × 每个子带特征维
+  # 论文 7.1 公式 (44) 输出是 ̂c_{i,t,Bv}, 维度 = |Bv| × subband_feature_dim
+  # 当前实现: 6 个敏感子带, 每个子带 1 个标量 (能量/均值), 拼接成 6 维向量
+  # 如果后续实现要每子带输出 32 维 hist, 改 subband_feature_dim 即可
+  out_dim: 6                          # = |Bv| × subband_feature_dim, 不再硬写死为 16
+  n_variant_subbands: 6               # = wavelet.n_variant_subbands, 实际 |Bv|
+  subband_feature_dim: 1              # 每个子带输出 1 个标量 (当前实现, 简单能量/均值)
+  # 论文 7.3 节风格匹配 MMD 损失核函数带宽 (RBF sigma)
+  mmd_sigma: 1.0
+  # 拼接规则警告: 当 subband_feature_dim > 1 时,
+  # model.id_proj = nn.Linear(n_subbands * subband_feature_dim, 512) 要相应调整
+  # 不要硬写死为 16, 避免实现时维度拼接报错
+  id_proj_input_dim: "{{ n_subbands }} * {{ subband_feature_dim }}"
+
+# ---------- 训练 ----------
+train:
+  stage1_pretrain:
+    # 2026-07-29 review 2: 预训练阶段就把 L_CE / L_proto / L_ang 三个基础损失打开
+    # 预训练是为了训好编码器和原型空间, 这三个损失都参与, 不需要等联合训练阶段才启用判别约束
+    # L_TA / L_sep / L_diff / L_id / L_style / L_TA-gen 在 stage1 还不开 (要等 stage3 生成器训好)
+    active_losses: [CE, proto, ang]
+    epochs: 30
+    batch_size: 256
+    lr: 1.0e-3
+    optimizer: sgd
+    momentum: 0.9
+    weight_decay: 5.0e-5
+  stage3_generator:
+    # 独立训生成器 (L_diff / L_id / L_style), 不用 CE/proto/ang
+    epochs: 100
+    batch_size: 256
+    lr: 1.0e-4
+  stage4_joint:
+    # 2026-07-29 review 3: 60 epochs 容易过拟合, 降到 30
+    # 在已经预训练好编码器 (stage1) + 预训练好生成器 (stage3) 的前提下,
+    # 30 轮联合训练足够把所有损失对齐, 60 轮会过拟合 50 类小数据集
+    epochs: 30
+    batch_size: 256
+    lr: 5.0e-4
+  stage5_adapt:
+    lr: 1.0e-3
+    inner_steps: 20
+  # 论文公式 (57) 总损失权重
+  # v15.5 R19:  lambda_id 0.5 -> 1.5  强化身份约束,  让生成样本聚到 real target
+  loss_weights:
+    lambda_CE: 1.0
+    lambda_proto: 0.5
+    lambda_ang: 0.5
+    lambda_TA: 0.3
+    lambda_sep: 0.1
+    lambda_diff: 0.2
+    lambda_id: 1.5
+    lambda_style: 0.3
+    lambda_TA_gen: 0.2
+  # 公式 (60) 推理融合
+  fusion_eta: 0.6
+
+# ---------- 评估 ----------
+eval:
+  batch_size: 512
+  # 论文 13.1 推荐基线
+  baselines:
+    - source_only
+    - fine_tuning
+    - wavelet_aug
+    - wavelet_aug_joint
+    - wavelet_aug_TA
+    - wavelet_aug_Gen
+    - full_method
+  # 跨接收机矩阵
+  # 2026-07-29 review 5: rx_0 源 = rx_0 目标, 是"无域偏移上限参照组"
+  #   - 源 rx_0 和目标 rx_0 是完全相同的物理接收机
+  #   - 没有任何域偏移, 没有任何时间漂移
+  #   - 用来校验整套训练流程是否正常 (预期 acc ~98% K=10)
+  #   - 如果这个位置 acc < 95%, 说明 stage1/stage4 训崩了, 整套结果不可信
+  # 4 组目标: 0=同源(上限), 6=近邻, 12=中距, 17=最远 (避开越界 18)
+  source_rx_for_transfer: [0, 6, 12]
+  target_rx_for_transfer: [0, 6, 12, 17]
+  # 接收机组别含义
+  transfer_rx_groups:
+    rx_0:  "同源 (上限参照, 预期 acc ~98%)"
+    rx_6:  "近邻接收机"
+    rx_12: "中距接收机"
+    rx_17: "最远接收机"
+  # 跨接收机图边权仅在 num_receivers 维度上建 (不掺 day 维度)
+  # 由 data.cross_rx_only: true 控

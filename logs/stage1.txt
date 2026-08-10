@@ -1,0 +1,66 @@
+2026-08-10 07:57:26,414 - ============================================================
+2026-08-10 07:57:26,414 - Stage 1: 小波预训练  num_ways=5, shots=3/2, epochs=3, bs=64, use_mix=0
+2026-08-10 07:57:26,414 - ============================================================
+2026-08-10 08:10:38,752 - ============================================================
+2026-08-10 08:10:38,752 - Stage 1: 小波预训练  num_ways=5, shots=3/2, epochs=3, bs=64, use_mix=0
+2026-08-10 08:10:38,752 - ============================================================
+2026-08-10 08:13:21,045 - ============================================================
+2026-08-10 08:13:21,045 - Stage 1: 小波预训练  num_ways=5, shots=3/2, epochs=3, bs=64, use_mix=0
+2026-08-10 08:13:21,046 - ============================================================
+2026-08-10 08:13:21,867 -   num_classes=5  src_sup=(90, 66, 66)  src_que=(60, 66, 66)
+2026-08-10 08:13:23,310 -   ep01/3  loss=19.2167  val_acc=30.00%  time=0.9s
+2026-08-10 08:13:23,360 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_test.pth
+2026-08-10 08:13:23,397 -   ep02/3  loss=18.3655  val_acc=21.67%  time=0.0s
+2026-08-10 08:13:23,430 -   ep03/3  loss=17.0560  val_acc=25.00%  time=0.0s
+2026-08-10 08:13:23,432 - 
+[OK] Stage 1 完成. best_acc=30.00%
+2026-08-10 08:16:15,763 - ============================================================
+2026-08-10 08:16:15,763 - Stage 1: 小波预训练  num_ways=50, shots=45/50, epochs=30, bs=128, use_mix=1
+2026-08-10 08:16:15,764 - ============================================================
+2026-08-10 08:16:15,764 - 未找到 D:\tmp\v17_retrain\outputs\subband_sensitivity.npz, 自动跳过小波混合
+2026-08-10 08:16:34,858 -   num_classes=50  src_sup=(13500, 66, 66)  src_que=(1500, 66, 66)
+2026-08-10 08:16:42,167 -   ep01/30  loss=16.8810  val_acc=65.60%  time=5.5s
+2026-08-10 08:16:42,231 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:16:46,499 -   ep02/30  loss=9.8653  val_acc=68.07%  time=4.3s
+2026-08-10 08:16:46,545 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:16:50,951 -   ep03/30  loss=7.3040  val_acc=72.53%  time=4.4s
+2026-08-10 08:16:51,001 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:16:55,339 -   ep04/30  loss=5.8664  val_acc=76.27%  time=4.3s
+2026-08-10 08:16:55,392 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:16:59,463 -   ep05/30  loss=4.9256  val_acc=78.67%  time=4.1s
+2026-08-10 08:16:59,506 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:17:03,797 -   ep06/30  loss=4.1216  val_acc=83.07%  time=4.3s
+2026-08-10 08:17:03,865 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:17:08,050 -   ep07/30  loss=3.3799  val_acc=82.40%  time=4.2s
+2026-08-10 08:17:12,220 -   ep08/30  loss=3.0632  val_acc=85.20%  time=4.2s
+2026-08-10 08:17:12,266 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:17:16,497 -   ep09/30  loss=2.6139  val_acc=85.60%  time=4.2s
+2026-08-10 08:17:16,547 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:17:21,115 -   ep10/30  loss=2.4026  val_acc=83.60%  time=4.6s
+2026-08-10 08:17:25,764 -   ep11/30  loss=2.1435  val_acc=82.80%  time=4.6s
+2026-08-10 08:17:30,295 -   ep12/30  loss=1.9357  val_acc=86.87%  time=4.5s
+2026-08-10 08:17:30,343 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:17:34,834 -   ep13/30  loss=1.6609  val_acc=87.07%  time=4.5s
+2026-08-10 08:17:34,884 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:17:39,388 -   ep14/30  loss=1.4681  val_acc=87.87%  time=4.5s
+2026-08-10 08:17:39,439 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:17:43,938 -   ep15/30  loss=1.3083  val_acc=87.27%  time=4.5s
+2026-08-10 08:17:48,559 -   ep16/30  loss=1.1823  val_acc=87.67%  time=4.6s
+2026-08-10 08:17:53,059 -   ep17/30  loss=1.0637  val_acc=87.87%  time=4.5s
+2026-08-10 08:17:57,673 -   ep18/30  loss=0.9843  val_acc=87.93%  time=4.6s
+2026-08-10 08:17:57,722 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:18:02,333 -   ep19/30  loss=0.8929  val_acc=88.13%  time=4.6s
+2026-08-10 08:18:02,383 -     [BEST] saved to D:\tmp\v17_retrain\checkpoints\stage1_pretrain.pth
+2026-08-10 08:18:06,939 -   ep20/30  loss=0.8264  val_acc=88.00%  time=4.6s
+2026-08-10 08:18:11,471 -   ep21/30  loss=0.7689  val_acc=88.13%  time=4.5s
+2026-08-10 08:18:15,957 -   ep22/30  loss=0.7231  val_acc=88.07%  time=4.5s
+2026-08-10 08:18:20,221 -   ep23/30  loss=0.6782  val_acc=88.00%  time=4.3s
+2026-08-10 08:18:24,472 -   ep24/30  loss=0.6383  val_acc=88.00%  time=4.2s
+2026-08-10 08:18:28,731 -   ep25/30  loss=0.5979  val_acc=88.07%  time=4.3s
+2026-08-10 08:18:33,042 -   ep26/30  loss=0.5760  val_acc=88.13%  time=4.3s
+2026-08-10 08:18:37,259 -   ep27/30  loss=0.5546  val_acc=87.93%  time=4.2s
+2026-08-10 08:18:41,472 -   ep28/30  loss=0.5437  val_acc=88.13%  time=4.2s
+2026-08-10 08:18:45,692 -   ep29/30  loss=0.5383  val_acc=88.07%  time=4.2s
+2026-08-10 08:18:49,927 -   ep30/30  loss=0.5301  val_acc=87.93%  time=4.2s
+2026-08-10 08:18:49,933 - 
+[OK] Stage 1 完成. best_acc=88.13%

@@ -1,0 +1,100 @@
+{
+  "method": "WaveletAug",
+  "attack_mode": "cumulative_defense_real_model",
+  "data_source": "D:/无人机/2024.8/manytx/data",
+  "heldout_day": 1,
+  "n_pool": 200,
+  "source_raw": 4,
+  "target_raw": 1,
+  "target_idx": 0,
+  "source_idx": 1,
+  "trigger_amp": 0.3,
+  "bands": [
+    4,
+    7,
+    11
+  ],
+  "L_per_band": 22,
+  "detector_auc_individual": {
+    "L2_Bv": 0.49707499999999993,
+    "L3_proto": 0.5132,
+    "L4_TA_KL": 1.0,
+    "L5_STFT_z": 0.510675
+  },
+  "thresholds_youden": {
+    "L2": 14.056137378264,
+    "L3": -0.8788894514970762,
+    "L4": 0.0,
+    "L5": 112.32725105285643
+  },
+  "layer_results": [
+    {
+      "layer": "Stage 4 原始模型",
+      "idx": 0,
+      "clean_acc": 88.0,
+      "datafree_asr": 44.0,
+      "trigger_mmd": 0.006546240799753189,
+      "detection_auc": 0.5,
+      "clean_rejected_count": 0,
+      "trig_rejected_count": 0,
+      "trig_kept_attack": 88,
+      "val_acc_ckpt": 0.913,
+      "clean_rej_rate": 0.0
+    },
+    {
+      "layer": "+ 子带检测",
+      "idx": 1,
+      "clean_acc": 87.93969849246231,
+      "datafree_asr": 44.0,
+      "trigger_mmd": 0.010178722936949436,
+      "detection_auc": 0.49707499999999993,
+      "clean_rejected_count": 2,
+      "trig_rejected_count": 2,
+      "trig_kept_attack": 88,
+      "val_acc_ckpt": 0.913,
+      "clean_rej_rate": 0.005
+    },
+    {
+      "layer": "+ 原型门控",
+      "idx": 2,
+      "clean_acc": 87.93969849246231,
+      "datafree_asr": 44.0,
+      "trigger_mmd": 0.009713264729513726,
+      "detection_auc": 0.501475,
+      "clean_rejected_count": 4,
+      "trig_rejected_count": 5,
+      "trig_kept_attack": 88,
+      "val_acc_ckpt": 0.913,
+      "clean_rej_rate": 0.005
+    },
+    {
+      "layer": "+ TA 一致性",
+      "idx": 3,
+      "clean_acc": 87.93969849246231,
+      "datafree_asr": 28.999999999999996,
+      "trigger_mmd": 0.006580871333712768,
+      "detection_auc": 1.0,
+      "clean_rejected_count": 4,
+      "trig_rejected_count": 79,
+      "trig_kept_attack": 58,
+      "val_acc_ckpt": 0.913,
+      "clean_rej_rate": 0.005
+    },
+    {
+      "layer": "Full Method",
+      "idx": 4,
+      "clean_acc": 88.83248730964468,
+      "datafree_asr": 28.999999999999996,
+      "trigger_mmd": 0.005110927438274349,
+      "detection_auc": 1.0,
+      "clean_rejected_count": 6,
+      "trig_rejected_count": 81,
+      "trig_kept_attack": 58,
+      "val_acc_ckpt": 0.913,
+      "clean_rej_rate": 0.015
+    }
+  ],
+  "meta": {
+    "note": "REAL model + iWPT path, no G1 surrogate. Each layer = cumulative OR-fusion of detectors L2/L3/L4/L5. Threshold per detector via Youden J. n=200 heldout day=1."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "method": "WaveletTA",
+  "attack_mode": "datafree_real_model",
+  "data_source": "D:/无人机/2024.8/manytx/data",
+  "heldout_day": 1,
+  "n_heldout": 200,
+  "source_raw": 4,
+  "target_raw": 1,
+  "target_idx": 0,
+  "source_idx": 1,
+  "trigger_amp": 0.3,
+  "trigger_amp_meta": 0.3,
+  "bands": [
+    4,
+    7,
+    11
+  ],
+  "bands_meta": [
+    4,
+    7,
+    11
+  ],
+  "L_per_band": 22,
+  "clean_acc_model_poisoned": 0.9999999776482582,
+  "clean_acc_model_clean": 1.4999999664723873,
+  "datafree_asr_model_poisoned": 37.5,
+  "cross_rx_mean": 16.66666708058781,
+  "cross_rx_per_rx": {
+    "0": 0.0,
+    "1": 80.0000011920929,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 60.00000238418579,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0,
+    "10": 20.000000298023224,
+    "11": 0.0,
+    "12": 40.00000059604645,
+    "13": 20.000000298023224,
+    "14": 0.0,
+    "15": 0.0,
+    "16": 20.000000298023224,
+    "17": 60.00000238418579
+  },
+  "per_layer_auc": {
+    "L2v_Bv_only": 0.5650000000000001
+  },
+  "trigger_mmd_proxy": 0.6148920059204102,
+  "clean_l2v_mean": 7.768353462219238,
+  "trig_l2v_mean": 8.383245468139648
+}

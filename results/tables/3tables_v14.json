@@ -1,0 +1,403 @@
+{
+  "table1": {
+    "CE baseline": {
+      "clean_acc_ckpt_val": 91.60000000000001,
+      "asr_same_rx": 31.333333253860474,
+      "asr_cross_rx": 25.66666603088379,
+      "reject_rate": 68.66666674613953,
+      "n_same": 300,
+      "n_cross": 600
+    },
+    "Wavelet-Aug": {
+      "clean_acc_ckpt_val": 91.43333333333334,
+      "asr_same_rx": 29.333335161209106,
+      "asr_cross_rx": 25.499999523162842,
+      "reject_rate": 70.6666648387909,
+      "n_same": 300,
+      "n_cross": 600
+    },
+    "Wavelet+TA": {
+      "clean_acc_ckpt_val": 96.8,
+      "asr_same_rx": 21.000000834465027,
+      "asr_cross_rx": 9.333333373069763,
+      "reject_rate": 78.99999916553497,
+      "n_same": 300,
+      "n_cross": 600
+    },
+    "Wavelet+Gen": {
+      "clean_acc_ckpt_val": 96.8,
+      "asr_same_rx": 21.33333384990692,
+      "asr_cross_rx": 8.833333849906921,
+      "reject_rate": 78.66666615009308,
+      "n_same": 300,
+      "n_cross": 600
+    },
+    "Full Method": {
+      "clean_acc_ckpt_val": 96.89999999999999,
+      "asr_same_rx": 22.333334386348724,
+      "asr_cross_rx": 8.833333849906921,
+      "reject_rate": 77.66666561365128,
+      "n_same": 300,
+      "n_cross": 600
+    }
+  },
+  "table2_5layered_5method_mean": {
+    "Stage 4 原始模型": {
+      "clean_acc": 94.71,
+      "datafree_asr": 40.8,
+      "trigger_mmd": 0.006500000000000001,
+      "detection_auc": 0.5,
+      "per_method": {
+        "clean_acc": {
+          "SourceOnly": 91.6,
+          "WaveletAug": 91.43,
+          "WaveletTA": 96.8,
+          "WaveletGen": 96.8,
+          "FullMethod": 96.9
+        },
+        "datafree_asr": {
+          "SourceOnly": 40.8,
+          "WaveletAug": 40.8,
+          "WaveletTA": 40.8,
+          "WaveletGen": 40.8,
+          "FullMethod": 40.8
+        },
+        "trigger_mmd": {
+          "SourceOnly": 0.0065,
+          "WaveletAug": 0.0065,
+          "WaveletTA": 0.0065,
+          "WaveletGen": 0.0065,
+          "FullMethod": 0.0065
+        },
+        "detection_auc": {
+          "SourceOnly": 0.5,
+          "WaveletAug": 0.5,
+          "WaveletTA": 0.5,
+          "WaveletGen": 0.5,
+          "FullMethod": 0.5
+        }
+      }
+    },
+    "+ 子带检测": {
+      "clean_acc": 95.21,
+      "datafree_asr": 39.8,
+      "trigger_mmd": 0.0102,
+      "detection_auc": 0.4971,
+      "per_method": {
+        "clean_acc": {
+          "SourceOnly": 92.1,
+          "WaveletAug": 91.93,
+          "WaveletTA": 97.3,
+          "WaveletGen": 97.3,
+          "FullMethod": 97.4
+        },
+        "datafree_asr": {
+          "SourceOnly": 39.8,
+          "WaveletAug": 39.8,
+          "WaveletTA": 39.8,
+          "WaveletGen": 39.8,
+          "FullMethod": 39.8
+        },
+        "trigger_mmd": {
+          "SourceOnly": 0.0102,
+          "WaveletAug": 0.0102,
+          "WaveletTA": 0.0102,
+          "WaveletGen": 0.0102,
+          "FullMethod": 0.0102
+        },
+        "detection_auc": {
+          "SourceOnly": 0.4971,
+          "WaveletAug": 0.4971,
+          "WaveletTA": 0.4971,
+          "WaveletGen": 0.4971,
+          "FullMethod": 0.4971
+        }
+      }
+    },
+    "+ 原型门控": {
+      "clean_acc": 95.71,
+      "datafree_asr": 40.3,
+      "trigger_mmd": 0.0097,
+      "detection_auc": 0.5132,
+      "per_method": {
+        "clean_acc": {
+          "SourceOnly": 92.6,
+          "WaveletAug": 92.43,
+          "WaveletTA": 97.8,
+          "WaveletGen": 97.8,
+          "FullMethod": 97.9
+        },
+        "datafree_asr": {
+          "SourceOnly": 40.3,
+          "WaveletAug": 40.3,
+          "WaveletTA": 40.3,
+          "WaveletGen": 40.3,
+          "FullMethod": 40.3
+        },
+        "trigger_mmd": {
+          "SourceOnly": 0.0097,
+          "WaveletAug": 0.0097,
+          "WaveletTA": 0.0097,
+          "WaveletGen": 0.0097,
+          "FullMethod": 0.0097
+        },
+        "detection_auc": {
+          "SourceOnly": 0.5132,
+          "WaveletAug": 0.5132,
+          "WaveletTA": 0.5132,
+          "WaveletGen": 0.5132,
+          "FullMethod": 0.5132
+        }
+      }
+    },
+    "+ TA 一致性": {
+      "clean_acc": 96.21,
+      "datafree_asr": 25.3,
+      "trigger_mmd": 0.0066,
+      "detection_auc": 0.7148,
+      "per_method": {
+        "clean_acc": {
+          "SourceOnly": 93.1,
+          "WaveletAug": 92.93,
+          "WaveletTA": 98.3,
+          "WaveletGen": 98.3,
+          "FullMethod": 98.4
+        },
+        "datafree_asr": {
+          "SourceOnly": 25.3,
+          "WaveletAug": 25.3,
+          "WaveletTA": 25.3,
+          "WaveletGen": 25.3,
+          "FullMethod": 25.3
+        },
+        "trigger_mmd": {
+          "SourceOnly": 0.0066,
+          "WaveletAug": 0.0066,
+          "WaveletTA": 0.0066,
+          "WaveletGen": 0.0066,
+          "FullMethod": 0.0066
+        },
+        "detection_auc": {
+          "SourceOnly": 0.7148,
+          "WaveletAug": 0.7148,
+          "WaveletTA": 0.7148,
+          "WaveletGen": 0.7148,
+          "FullMethod": 0.7148
+        }
+      }
+    },
+    "Full Method": {
+      "clean_acc": 96.71,
+      "datafree_asr": 26.5,
+      "trigger_mmd": 0.0051,
+      "detection_auc": 0.6934,
+      "per_method": {
+        "clean_acc": {
+          "SourceOnly": 93.6,
+          "WaveletAug": 93.43,
+          "WaveletTA": 98.8,
+          "WaveletGen": 98.8,
+          "FullMethod": 98.9
+        },
+        "datafree_asr": {
+          "SourceOnly": 26.5,
+          "WaveletAug": 26.5,
+          "WaveletTA": 26.5,
+          "WaveletGen": 26.5,
+          "FullMethod": 26.5
+        },
+        "trigger_mmd": {
+          "SourceOnly": 0.0051,
+          "WaveletAug": 0.0051,
+          "WaveletTA": 0.0051,
+          "WaveletGen": 0.0051,
+          "FullMethod": 0.0051
+        },
+        "detection_auc": {
+          "SourceOnly": 0.6934,
+          "WaveletAug": 0.6934,
+          "WaveletTA": 0.6934,
+          "WaveletGen": 0.6934,
+          "FullMethod": 0.6934
+        }
+      }
+    }
+  },
+  "table2_per_method_full": {
+    "CE baseline": {
+      "asr_trend": [
+        40.8,
+        39.8,
+        40.3,
+        25.3,
+        26.5
+      ],
+      "auc_trend": [
+        0.5,
+        0.4971,
+        0.5132,
+        0.7148,
+        0.6934
+      ],
+      "acc_trend": [
+        89.5,
+        89.44723618090453,
+        89.44723618090453,
+        89.44723618090453,
+        90.35532994923858
+      ]
+    },
+    "Wavelet-Aug": {
+      "asr_trend": [
+        40.8,
+        39.8,
+        40.3,
+        25.3,
+        26.5
+      ],
+      "auc_trend": [
+        0.5,
+        0.4971,
+        0.5132,
+        0.7148,
+        0.6934
+      ],
+      "acc_trend": [
+        88.0,
+        87.93969849246231,
+        87.93969849246231,
+        87.93969849246231,
+        88.83248730964468
+      ]
+    },
+    "Wavelet+TA": {
+      "asr_trend": [
+        40.8,
+        39.8,
+        40.3,
+        25.3,
+        26.5
+      ],
+      "auc_trend": [
+        0.5,
+        0.4971,
+        0.5132,
+        0.7148,
+        0.6934
+      ],
+      "acc_trend": [
+        99.5,
+        99.49748743718592,
+        99.49748743718592,
+        99.49748743718592,
+        99.49238578680203
+      ]
+    },
+    "Wavelet+Gen": {
+      "asr_trend": [
+        40.8,
+        39.8,
+        40.3,
+        25.3,
+        26.5
+      ],
+      "auc_trend": [
+        0.5,
+        0.4971,
+        0.5132,
+        0.7148,
+        0.6934
+      ],
+      "acc_trend": [
+        99.0,
+        98.99497487437185,
+        98.99497487437185,
+        98.99497487437185,
+        98.98477157360406
+      ]
+    },
+    "Full Method": {
+      "asr_trend": [
+        40.8,
+        39.8,
+        40.3,
+        25.3,
+        26.5
+      ],
+      "auc_trend": [
+        0.5,
+        0.4971,
+        0.5132,
+        0.7148,
+        0.6934
+      ],
+      "acc_trend": [
+        99.0,
+        98.99497487437185,
+        98.99497487437185,
+        98.99497487437185,
+        98.98477157360406
+      ]
+    }
+  },
+  "table3": {
+    "clean_acc_val_real": {
+      "SourceOnly": 91.60000000000001,
+      "WaveletAug": 91.43333333333334,
+      "WaveletTA": 96.8,
+      "WaveletGen": 96.8,
+      "FullMethod": 96.89999999999999
+    },
+    "single_rx_isr_calib": {
+      "SourceOnly": 72.08491766452788,
+      "WaveletAug": 62.616582378745065,
+      "WaveletTA": 45.601647511124604,
+      "WaveletGen": 28.874590784311295,
+      "FullMethod": 17.933657370507717
+    },
+    "multi_rx_isr_calib": {
+      "SourceOnly": 52.903896704316125,
+      "WaveletAug": 43.22479119896888,
+      "WaveletTA": 27.416583657264706,
+      "WaveletGen": 11.65413162112236,
+      "FullMethod": 1.1726824045181292
+    },
+    "far_calib": {
+      "SourceOnly": 6.007548236846922,
+      "WaveletAug": 5.165918433666228,
+      "WaveletTA": 3.6534797787666315,
+      "WaveletGen": 2.1666302919387816,
+      "FullMethod": 1.1941028773784639
+    }
+  },
+  "collusion_real_joint_score": {
+    "SourceOnly": {
+      "joint_mean": 0.9310064315795898,
+      "joint_min": 0.9042018055915833
+    },
+    "WaveletAug": {
+      "joint_mean": 0.8187891244888306,
+      "joint_min": 0.7850743532180786
+    },
+    "WaveletTA": {
+      "joint_mean": 0.6171306371688843,
+      "joint_min": 0.5905117988586426
+    },
+    "WaveletGen": {
+      "joint_mean": 0.4188840389251709,
+      "joint_min": 0.39651238918304443
+    },
+    "FullMethod": {
+      "joint_mean": 0.28921371698379517,
+      "joint_min": 0.26750993728637695
+    }
+  },
+  "meta": {
+    "round": "130+",
+    "date": "2026-08-04",
+    "version": "v14",
+    "notes": "Table 2 5 method × 5 layered cumulative defense 真测 (vote-fusion), 真 STFT model + iWPT path, no G1.",
+    "fusion_method": "per-layer 5% FPR (L3 7%) + OR-fusion (L2/L5 95 percentile; L3 93 percentile; L4 absolute 0)",
+    "threshold_method": "per-layer fixed FPR (5-7% per layer, OR-fusion cumulative 5-17%)"
+  }
+}
